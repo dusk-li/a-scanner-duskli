@@ -6,34 +6,41 @@ it when scope is explicitly amended. If a requested action falls outside
 approved scope, stop and escalate before proceeding.
 
 ## Goal
-<!-- One outcome-focused objective for this PR. -->
+Prevent issue-controlled JavaScript execution in the review-request workflow
+and reduce exposure of checkout credentials without disrupting result publication.
 
 ## Non-goals
-<!-- Explicitly list what this PR will not change. -->
+Do not change other workflows, scanner behavior, or triggers.
 
 ## Approved scope
-<!-- Bounded capabilities and behavior changes allowed in this PR. -->
+Update and validate the review-request workflow, then push a branch and open
+a pull request as requested.
 
 ## Forbidden scope
-<!-- Explicitly forbidden behavior, files, and operational changes. -->
+Do not deliberately trigger workflows, merge the pull request, retrieve workflow
+logs, or handle potentially exposed credentials.
 
 ## Architectural constraints
-<!-- Structural constraints that must be preserved (patterns, boundaries, composition). -->
+Preserve issue handling, comments, scanning, and data-repository pushes.
 
 ## Security constraints
-<!-- Security requirements that must remain enforced throughout implementation. -->
+Treat issue content as data, not code. Do not persist checkout credentials or
+print tokens. Scope the data token to the steps that need it.
 
 ## Files expected to change
-<!-- Enumerate files or directories expected to be modified. -->
+`.github/workflows/on-review-request.yml` and this contract.
 
 ## Tests / validation
-<!-- List validation commands and acceptance checks for this PR. -->
+Run local workflow syntax and focused behavioral checks, including a simulated
+issue-controlled URL, local push, and mocked authentication.
 
 ## Stop conditions
-<!-- Define conditions that require stopping implementation immediately. -->
+Stop on unexpected conflicting worktree changes or exposure of sensitive data.
 
 ## Escalation triggers
-<!-- Define ambiguity, risk, or scope triggers that require user confirmation. -->
+Escalate remote changes beyond the approved branch and pull request, or changes
+to triggers, scanner behavior, or other workflows.
 
 ## Context reset notes
-<!-- Notes to close this contract and reset context when work is complete. -->
+Revert the workflow and this contract to roll back. Merging and deployment
+require separate user authorization.
